@@ -1,0 +1,38 @@
+# Sprint 004 — CV as the one-page PDF
+
+Status: active   Updated: 2026-12-04
+
+## Outcome
+
+A visitor who clicks CV in the About section gets the current one-page CV as a PDF, in the same
+tab. The PDF carries no email address. The old markdown CV, which did, is gone from the site.
+
+## Acceptance criteria
+
+- [x] CV is a same-tab link to `/cv/leif_naess_cv.pdf` (`About.test.ts`, `BriefDialog.test.ts`)
+- [x] `pdftotext public/cv/leif_naess_cv.pdf - | grep @` matches nothing
+- [x] `npm run check` green; the build copies the PDF to `dist/cv/`
+- [ ] Live: `https://justresults.no/cv/leif_naess_cv.pdf` serves the PDF after the merge
+
+## Scope / non-goals
+
+- In: the PDF, the link, removing `src/lib/cv_onepager.md`.
+- Out: removing the now-unused `openBriefHtml` dialog path; versioned PDF filenames.
+
+## Approach
+
+PDF rendered from `~/projects/cv/cv_leif_naess_2026-12_web.md` (the sent CV minus the email
+line) and copied to `public/cv/`. `.gitignore` ignores `*.pdf`, so the file gets an exception.
+
+## Verification
+
+Gate: 14 files, 103 tests passed. Adversary review: GO, no blockers or majors.
+
+## Decisions & learnings (living log)
+
+- 2026-12-04: a link, not the brief dialog. The in-page renderer has no nested lists or line
+  breaks, so the CV would have rendered worse than the PDF.
+- 2026-12-04: `public/` files are not content-hashed. A future swap of the CV in place may be
+  served stale for a while (the 4h cache in the README is UNVERIFIED against live headers).
+- 2026-12-04: the old CV is removed, not kept beside the PDF, because it carried the email
+  address the PDF was made to leave out.

@@ -19,7 +19,7 @@ Each product has its own overview at [justresults.no](https://justresults.no/).
 - **TypeScript** + **Vite**
 - **Vitest** + **@testing-library/svelte** under **jsdom**
 - Self-hosted typography: **Fraunces Variable** (display) + **IBM Plex Sans** (body) via `@fontsource`
-- Native `<dialog>` element for the brief/CV lightbox, with `history.pushState`-based iOS back-swipe dismissal
+- Native `<dialog>` element for the brief lightbox, with `history.pushState`-based iOS back-swipe dismissal
 - Hosted on **Cloudflare Pages**, auto-deployed from `main`
 
 ## Commands
@@ -44,6 +44,7 @@ public/
   llms.txt                 # Plain-markdown summary for LLM crawlers
   robots.txt               # Explicit allow for GPTBot / ClaudeBot / PerplexityBot / …
   briefs/                  # PNG system overviews (+ older tech_stack_*/TechStack_CV, unreferenced)
+  cv/leif_naess_cv.pdf     # One-page CV (no email address), linked from the CV button
 src/
   main.ts                  # Entry — mounts App.svelte, imports fonts + app.css
   App.svelte               # Editorial shell: nav, <main>, hero, sections
@@ -51,7 +52,7 @@ src/
   lib/
     ProjectList.svelte     # Expandable project table (centerpiece)
     ContactForm.svelte     # Underlined editorial fields + "how we work" lead-in
-    About.svelte           # Firm description + TechStack and CV buttons
+    About.svelte           # Firm description + TechStack button and CV PDF link
     techstack.md           # Claude Code operating narrative, shown above the TechStack image
     assets/tech_stack.png  # TechStack image, imported so Vite content-hashes its URL: swap the
                            # file in place and visitors get it at once (public/ PNGs cache for 4h)

@@ -47,10 +47,11 @@ describe('About component', () => {
     expect(container.querySelectorAll('a[target="_blank"]').length).toBe(0)
   })
 
-  it('renders a separate CV button alongside TechStack', () => {
+  it('renders a CV link to the PDF alongside TechStack, opening in the same tab', () => {
     render(About)
-    const cvBtn = screen.getByRole('button', { name: /^cv$/i }) as HTMLButtonElement
-    expect(cvBtn).toBeTruthy()
-    expect(cvBtn.dataset.kind).toBe('cv')
+    const cv = screen.getByRole('link', { name: /^cv$/i }) as HTMLAnchorElement
+    expect(cv.dataset.kind).toBe('cv')
+    expect(cv.getAttribute('href')).toBe('/cv/leif_naess_cv.pdf')
+    expect(cv.hasAttribute('target')).toBe(false)
   })
 })
