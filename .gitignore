@@ -29,5 +29,6 @@ dist-ssr
 # Working notes, personal documents, and source material not part of the site
 pictures/
 *.pdf
+!/public/cv/leif_naess_cv.pdf
 /How_we_work.md
 /Leif_Naess_CV.md

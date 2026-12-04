@@ -1,14 +1,12 @@
 <script lang="ts">
-  import { openBrief, openBriefHtml, preloadBrief } from './briefStore.svelte'
+  import { openBrief, preloadBrief } from './briefStore.svelte'
   import { renderMarkdown } from './renderMarkdown'
-  import cvMarkdown from './cv_onepager.md?raw'
   import techStackMarkdown from './techstack.md?raw'
   import aboutMarkdown from '../../public/llms.txt?raw'
   // Imported, not a public/ path: Vite content-hashes the URL, so swapping the
   // file reaches visitors immediately instead of after public/'s 4-hour cache.
   import techStackSrc from './assets/tech_stack.png'
 
-  const cvHtml = renderMarkdown(cvMarkdown)
   // Strip the leading top-level `# heading` (the section already has an <h2>)
   // and bump remaining `## ` to `### ` so the heading hierarchy is h2 > h3.
   const aboutHtml = renderMarkdown(
@@ -29,11 +27,7 @@
         onfocus={() => preloadBrief(techStackSrc)}
         onclick={(e) => openBrief(techStackSrc, 'TechStack', e.currentTarget, techStackIntro)}
       >TechStack</button>
-      <button
-        type="button"
-        data-kind="cv"
-        onclick={(e) => openBriefHtml(cvHtml, 'CV', e.currentTarget)}
-      >CV</button>
+      <a href="/cv/leif_naess_cv.pdf" data-kind="cv">CV</a>
     </div>
   </div>
 </section>
@@ -104,7 +98,8 @@
     flex-wrap: wrap;
   }
 
-  .cv-link button {
+  .cv-link button,
+  .cv-link a {
     font-family: var(--sans);
     background: transparent;
     color: var(--accent);
@@ -118,12 +113,19 @@
     transition: background 0.15s, color 0.15s;
   }
 
-  .cv-link button:hover {
+  .cv-link a {
+    text-decoration: none;
+    line-height: normal;
+  }
+
+  .cv-link button:hover,
+  .cv-link a:hover {
     background: var(--accent);
     color: var(--bg);
   }
 
-  .cv-link button:focus-visible {
+  .cv-link button:focus-visible,
+  .cv-link a:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
