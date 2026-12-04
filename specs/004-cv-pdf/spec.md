@@ -1,6 +1,6 @@
 # Sprint 004 — CV as the one-page PDF
 
-Status: active   Updated: 2026-12-04
+Status: done   Updated: 2026-12-04
 
 ## Outcome
 
@@ -12,7 +12,9 @@ tab. The PDF carries no email address. The old markdown CV, which did, is gone f
 - [x] CV is a same-tab link to `/cv/leif_naess_cv.pdf` (`About.test.ts`, `BriefDialog.test.ts`)
 - [x] `pdftotext public/cv/leif_naess_cv.pdf - | grep @` matches nothing
 - [x] `npm run check` green; the build copies the PDF to `dist/cv/`
-- [ ] Live: `https://justresults.no/cv/leif_naess_cv.pdf` serves the PDF after the merge
+- [x] Live: `https://justresults.no/cv/leif_naess_cv.pdf` serves the PDF after the merge (301 to
+  www, then 200 `application/pdf`, byte-identical to `public/cv/`; the live bundle carries the
+  link and not the old CV text)
 
 ## Scope / non-goals
 
@@ -36,3 +38,5 @@ Gate: 14 files, 103 tests passed. Adversary review: GO, no blockers or majors.
   served stale for a while (the 4h cache in the README is UNVERIFIED against live headers).
 - 2026-12-04: the old CV is removed, not kept beside the PDF, because it carried the email
   address the PDF was made to leave out.
+- 2026-12-04: a live check must follow redirects. The apex 301s to www, so a plain `curl` on
+  justresults.no read as "not deployed" when the PDF was already served.
