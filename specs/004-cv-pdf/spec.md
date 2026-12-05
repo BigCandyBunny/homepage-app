@@ -38,5 +38,8 @@ Gate: 14 files, 103 tests passed. Adversary review: GO, no blockers or majors.
   served stale for a while (the 4h cache in the README is UNVERIFIED against live headers).
 - 2026-12-04: the old CV is removed, not kept beside the PDF, because it carried the email
   address the PDF was made to leave out.
+- 2026-12-05: CV replaced with the revision that links the public repos (claude-vm-standard,
+  proxmox-estate, ops-pred, agentic-guardrails, agent-value, aios); body 11pt, bullets 10pt; no
+  email (`pdftotext | grep @` = 0), one page. Same filename, so the cache note above applies.
 - 2026-12-04: a live check must follow redirects. The apex 301s to www, so a plain `curl` on
   justresults.no read as "not deployed" when the PDF was already served.
