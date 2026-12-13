@@ -46,5 +46,7 @@ Gate: 14 files, 103 tests passed. Adversary review: GO, no blockers or majors.
   Pages check on ac678b2 still read "in progress", and www served the 2026-12-04 PDF.
 - 2026-12-13: CV wording: the aios line now says "a personal knowledge store". No email, one page.
   The revision before it (#18) was checked live: byte-identical to `public/cv/`.
+- 2026-12-13: CV wording: "nine-VM estate" became "cut from 11 VMs to 5", the count since the
+  December consolidation. No email, one page.
 - 2026-12-04: a live check must follow redirects. The apex 301s to www, so a plain `curl` on
   justresults.no read as "not deployed" when the PDF was already served.
