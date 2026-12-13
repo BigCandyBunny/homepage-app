@@ -1,6 +1,6 @@
 # Sprint 004 — CV as the one-page PDF
 
-Status: done   Updated: 2026-12-04
+Status: done   Updated: 2026-12-13
 
 ## Outcome
 
@@ -41,5 +41,8 @@ Gate: 14 files, 103 tests passed. Adversary review: GO, no blockers or majors.
 - 2026-12-05: CV replaced with the revision that links the public repos (claude-vm-standard,
   proxmox-estate, ops-pred, agentic-guardrails, agent-value, aios); body 11pt, bullets 10pt; no
   email (`pdftotext | grep @` = 0), one page. Same filename, so the cache note above applies.
+- 2026-12-13: CV replaced again: the aios repo is private, so its link became "private, shown on
+  request". No email, one page. The 2026-12-05 revision never reached the live site: the Cloudflare
+  Pages check on ac678b2 still read "in progress", and www served the 2026-12-04 PDF.
 - 2026-12-04: a live check must follow redirects. The apex 301s to www, so a plain `curl` on
   justresults.no read as "not deployed" when the PDF was already served.
